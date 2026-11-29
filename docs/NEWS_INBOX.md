@@ -177,3 +177,16 @@ Catch-up for Nov 17–18 (the daily brief did not run those mornings).
 **Tasks for the planning agent**
 
 - [ ] Use Gradle 9.9.3 rather than 9.9.2 when doing the open wrapper bump — 9.9.3 has the same security fixes plus a Windows startup regression fix, so one bump covers both. Label: `[AGENT][LOCAL]` · Priority: P3 · https://github.com/gradle/gradle/releases/tag/v9.9.3 (BUILD_PLAN row left unchanged)
+
+## 2026-11-29
+
+**News and updates**
+
+- Answering "Yes, and don't ask again" to a Claude Code Bash prompt saves the literal command, including any inline token or password, as an allow rule in `.claude/settings.local.json`; [GitGuardian](https://blog.gitguardian.com/claude-code-settings-local-json-secrets-docker-hub/) counted 31,088 distinct secrets across 23,276 public repos (5,343 still valid) plus 613 in Docker Hub images, and Apiiro found 1,122 public copies of the file. Claude Code now adds the file to global git excludes only when it creates the file itself ([settings docs](https://code.claude.com/docs/en/settings)), which misses hand-made files, new machines and `.dockerignore`. No portfolio repo tracks a `.claude/` file today, but neither APB's template `.gitignore` nor its `.gitleaks.toml` mentions it, so children inherit no guard. [The Hacker News](https://thehackernews.com/2026/11/claude-codes-dont-ask-again-file.html) · [InfoQ](https://www.infoq.com/news/2026/11/claude-code-leaking-secrets/)
+
+- Better Stack [tested Gortex with Claude Code](https://www.youtube.com/watch?v=6qQN_xW_0rc) (Nov 28; not watched, summary from the description and repo): [zzet/gortex](https://github.com/zzet/gortex) is an Apache-2.0 local code-intelligence graph (Tree-sitter + language servers) exposed as a CLI, MCP server and API, with a vendor claim of up to 94% fewer tokens. APB's MCP recipe catalog (docs/MCP_RECIPES.md + .cursor/mcp-allowlist.json) has no code-graph or code-search server, so it is a candidate opt-in recipe once the savings are measured.
+
+**Tasks for the planning agent**
+
+- [ ] Add `.claude/settings.local.json` (and `**/.claude/settings.local.json`) to the template .gitignore and any .dockerignore, plus a gitleaks/pre-commit path rule that blocks committing it — Claude Code's standing approvals store inline credentials in plaintext, and its automatic global exclude is skipped for hand-created files and new machines. Label: `[AGENT][LOCAL]` · Priority: P3 · https://blog.gitguardian.com/claude-code-settings-local-json-secrets-docker-hub/
+- [ ] Evaluate zzet/gortex as an opt-in MCP_RECIPES entry (pinned version, local-only daemon, allowlist entry) and record measured token savings on APB before recommending it — A local code graph could cut the context agents burn on large child repos, but the savings figure is only the vendor's claim so far. Label: `[AGENT][LOCAL]` · Priority: P3 · https://github.com/zzet/gortex
