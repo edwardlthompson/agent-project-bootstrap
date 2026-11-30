@@ -190,3 +190,13 @@ Catch-up for Nov 17–18 (the daily brief did not run those mornings).
 
 - [ ] Add `.claude/settings.local.json` (and `**/.claude/settings.local.json`) to the template .gitignore and any .dockerignore, plus a gitleaks/pre-commit path rule that blocks committing it — Claude Code's standing approvals store inline credentials in plaintext, and its automatic global exclude is skipped for hand-created files and new machines. Label: `[AGENT][LOCAL]` · Priority: P3 · https://blog.gitguardian.com/claude-code-settings-local-json-secrets-docker-hub/
 - [ ] Evaluate zzet/gortex as an opt-in MCP_RECIPES entry (pinned version, local-only daemon, allowlist entry) and record measured token savings on APB before recommending it — A local code graph could cut the context agents burn on large child repos, but the savings figure is only the vendor's claim so far. Label: `[AGENT][LOCAL]` · Priority: P3 · https://github.com/zzet/gortex
+
+## 2026-11-30
+
+**News and updates**
+
+- Malspark [scanned all 3,273,389 public Hugging Face model repos](https://malspark.com/blog/malicious-gguf-models-hugging-face/) (Nov 26, published Nov 27; trending on X through Nov 29) and found five malicious GGUF models with 2,428 downloads. One campaign appends a Windows RAT after the last tensor, where loaders such as llama.cpp never read, and later "arms" the chat template so the model tells the user to run the unpacking command; a second poisons templates to make coding agents run PowerShell. They released [GGUF Radar](https://github.com/Root0ne/gguf-radar) (MIT), a static scanner that flags suspicious templates and trailing bytes and can rebuild a clean GGUF. APB's docs/LOCAL_MODELS.md tells children to `ollama pull` coder models and hand them to local agents, but says nothing about where models may come from or checking community GGUFs.
+
+**Tasks for the planning agent**
+
+- [ ] Add a "model provenance" note to docs/LOCAL_MODELS.md: pull from the Ollama library or the publisher's own org, treat community GGUFs as untrusted code, and scan them with GGUF Radar before a local agent with shell access uses them — Poisoned chat templates can make a local coding agent run commands the user never typed. Label: `[AGENT][LOCAL]` · Priority: P3 · https://malspark.com/blog/malicious-gguf-models-hugging-face/
