@@ -200,3 +200,15 @@ Catch-up for Nov 17–18 (the daily brief did not run those mornings).
 **Tasks for the planning agent**
 
 - [ ] Add a "model provenance" note to docs/LOCAL_MODELS.md: pull from the Ollama library or the publisher's own org, treat community GGUFs as untrusted code, and scan them with GGUF Radar before a local agent with shell access uses them — Poisoned chat templates can make a local coding agent run commands the user never typed. Label: `[AGENT][LOCAL]` · Priority: P3 · https://malspark.com/blog/malicious-gguf-models-hugging-face/
+
+## 2026-12-01
+
+**News and updates**
+
+- Claude Code [2.1.333](https://github.com/anthropics/claude-code/releases/tag/v2.1.333) (Nov 30) adds REVIEW.md support to `/code-review`: local reviews now follow the root REVIEW.md on the repository's default branch. APB already syncs thin adapter files for Claude Code and ships CODE_REVIEW.md.example, but that file is where review findings go, not instructions for the reviewer, so children have no root review rubric for Claude Code to pick up.
+
+- Cursor is now Grok Build ([announcement](https://grok.com/news/cursor-is-now-grok-build), [Cursor forum](https://forum.cursor.com/t/cursor-is-now-grok-build/179623), Nov 30): the desktop app and Agents Window are renamed and rewritten, the Cursor CLI harness moves into the Grok Build TUI, and `@Cursor` tags become `@Build` from Dec 7, while CLI/API automations that call `agent` keep working. News only for APB: `.cursor/rules` and the slash commands are unaffected, but docs/CURSOR_INTEGRATIONS.md and the README will read as dated.
+
+**Tasks for the planning agent**
+
+- [ ] Add a root REVIEW.md template (review rubric: security gates, BUILD_PLAN row format, plain-English findings that go into CODE_REVIEW.md) and have `--sync-adapters` keep it in step with AGENTS.md — Claude Code's `/code-review` now reads root REVIEW.md, so children get consistent reviews without extra prompting. Label: `[AGENT][LOCAL]` · Priority: P3 · https://github.com/anthropics/claude-code/releases/tag/v2.1.333
