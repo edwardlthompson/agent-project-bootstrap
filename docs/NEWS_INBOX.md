@@ -212,3 +212,9 @@ Catch-up for Nov 17–18 (the daily brief did not run those mornings).
 **Tasks for the planning agent**
 
 - [ ] Add a root REVIEW.md template (review rubric: security gates, BUILD_PLAN row format, plain-English findings that go into CODE_REVIEW.md) and have `--sync-adapters` keep it in step with AGENTS.md — Claude Code's `/code-review` now reads root REVIEW.md, so children get consistent reviews without extra prompting. Label: `[AGENT][LOCAL]` · Priority: P3 · https://github.com/anthropics/claude-code/releases/tag/v2.1.333
+
+## 2026-12-02
+
+**News and updates**
+
+- Claude Code [2.1.334](https://github.com/anthropics/claude-code/releases/tag/v2.1.334) (Dec 1) extends `/code-review` to folder-level REVIEW.md files: local reviews now also follow REVIEW.md files in folders above a changed file, not just the root one. News only: the open 12-01 P3 for a root REVIEW.md template still covers this, but the template can also show how a child adds a folder-level REVIEW.md (for example under `scripts/` or `examples/`) for stricter rules in one area.
