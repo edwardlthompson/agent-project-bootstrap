@@ -218,3 +218,9 @@ Catch-up for Nov 17–18 (the daily brief did not run those mornings).
 **News and updates**
 
 - Claude Code [2.1.334](https://github.com/anthropics/claude-code/releases/tag/v2.1.334) (Dec 1) extends `/code-review` to folder-level REVIEW.md files: local reviews now also follow REVIEW.md files in folders above a changed file, not just the root one. News only: the open 12-01 P3 for a root REVIEW.md template still covers this, but the template can also show how a child adds a folder-level REVIEW.md (for example under `scripts/` or `examples/`) for stricter rules in one area.
+
+## 2026-12-03
+
+**News and updates**
+
+- Anthropic's Frontier Red Team [compared ways of finding logic bugs with LLMs](https://www.anthropic.com/research/finding-logic-bugs) (Dec 2) on 21 historical bugs: plain agentic code review (source access plus the ability to run inputs) and informal correctness proofs beat LLM-guided fuzzing and symbolic execution, which found nothing unless told the invariant. The same approach turned up several dozen Rust compiler soundness bugs (e.g. [rust-lang/rust#160525](https://github.com/rust-lang/rust/issues/160525), a borrow-checker use-after-free from 2019). News only: it backs the open 12-01 P3 REVIEW.md template, and suggests the template list the project's invariants, because review found far more bugs when told what must always hold.
