@@ -224,3 +224,13 @@ Catch-up for Nov 17–18 (the daily brief did not run those mornings).
 **News and updates**
 
 - Anthropic's Frontier Red Team [compared ways of finding logic bugs with LLMs](https://www.anthropic.com/research/finding-logic-bugs) (Dec 2) on 21 historical bugs: plain agentic code review (source access plus the ability to run inputs) and informal correctness proofs beat LLM-guided fuzzing and symbolic execution, which found nothing unless told the invariant. The same approach turned up several dozen Rust compiler soundness bugs (e.g. [rust-lang/rust#160525](https://github.com/rust-lang/rust/issues/160525), a borrow-checker use-after-free from 2019). News only: it backs the open 12-01 P3 REVIEW.md template, and suggests the template list the project's invariants, because review found far more bugs when told what must always hold.
+
+## 2026-12-05
+
+**News and updates**
+
+- MCP reference servers [v2.7.0](https://github.com/modelcontextprotocol/servers/releases/tag/v2.7.0) (Dec 5) fix 32 more advisories: 20 in `mcp-server-git` 2026.12.5 (5 critical, e.g. a repo's `gpg.program`, submodule filter drivers or a hidden `.git` filter running programs during `git_merge`/`git_add`, plus several `--repository` escapes through symlinks and hard links), 5 in `@modelcontextprotocol/server-filesystem` 2.4.2 (`--read-only-dir` bypasses), 4 in `mcp-server-fetch` 2026.12.5 (memory blowups and hangs), 2 in `server-memory` 2.2.3 and 1 in `server-everything` 2.4.1. MCP Inspector [2.18.0](https://github.com/modelcontextprotocol/inspector/releases/tag/2.18.0) and [1.0.8](https://github.com/modelcontextprotocol/inspector/releases/tag/1.0.8) now escape server-supplied terminal control characters (GHSA-2mr9-588x-f57x), and 1.0.8 also stops the MCP App sandbox proxy sending host messages to a frame on another origin. The template's `optional_min_pins` (.cursor/mcp-allowlist.json) still name the 2026.11.18 / 2.4.0 / 2.3.1 releases, docs/MCP_RECIPES.md still says Inspector ≥2.16.0 / ≥1.0.6, and the 2026-11-27 lane row that would raise them to 2026.11.27 is still open; children copy these floors.
+
+**Tasks for the planning agent**
+
+- [x] Raise MCP optional_min_pins and the MCP_RECIPES table to mcp-server-git/mcp-server-fetch 2026.12.5, server-filesystem 2.4.2, server-everything 2.4.1 (server-memory 2.2.3 if listed) and the Inspector floor to >=2.18.0 / >=1.0.8, replacing the open 2026-11-27 pin row — v2.7.0 fixes 32 advisories (5 critical in mcp-server-git) and every child inherits the template's documented safe floors. Label: `[AGENT][LOCAL]` · Priority: P2 · https://github.com/modelcontextprotocol/servers/releases/tag/v2.7.0 (synced to BUILD_PLAN)
