@@ -234,3 +234,13 @@ Catch-up for Nov 17–18 (the daily brief did not run those mornings).
 **Tasks for the planning agent**
 
 - [x] Raise MCP optional_min_pins and the MCP_RECIPES table to mcp-server-git/mcp-server-fetch 2026.12.5, server-filesystem 2.4.2, server-everything 2.4.1 (server-memory 2.2.3 if listed) and the Inspector floor to >=2.18.0 / >=1.0.8, replacing the open 2026-11-27 pin row — v2.7.0 fixes 32 advisories (5 critical in mcp-server-git) and every child inherits the template's documented safe floors. Label: `[AGENT][LOCAL]` · Priority: P2 · https://github.com/modelcontextprotocol/servers/releases/tag/v2.7.0 (synced to BUILD_PLAN)
+
+## 2026-12-10
+
+**News and updates**
+
+- Google Play's [Developer Program announcement of December 9, 2026](https://support.google.com/googleplay/android-developer/answer/19029379) adds Play Product Requirements with a February 15, 2027 deadline: apps must keep memory (anonymous RSS + swap) and bitmap memory below documented P90 thresholds on phones and tablets (checked in Android vitals), and apps with more than 10 MB of DEX code (games 50 MB) must reach at least 25% optimization/shrinking/obfuscation coverage (R8). Non-compliant apps may face reduced visibility, update limits or paused installs. The same announcement adds government seals to the Deceptive Behavior policy's prohibited examples. None of the child apps ship on Play today, but the template's Android module and publishing docs are where a future Play release would start.
+
+**Tasks for the planning agent**
+
+- [ ] Add the Feb 15, 2027 Play Product Requirements (P90 memory and bitmap thresholds, 25% DEX optimization coverage for >10 MB DEX) and the government-seal Deceptive Behavior clarification to the template's Play publishing checklist, pointing at the existing R8 gate — Children that later publish on Play would otherwise find out through enforcement (reduced visibility, update limits). Label: `[AGENT][LOCAL]` · Priority: P3 · https://support.google.com/googleplay/android-developer/answer/19029379
