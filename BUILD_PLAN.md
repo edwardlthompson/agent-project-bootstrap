@@ -1,7 +1,7 @@
 # Build Plan
 
 <!-- remaining-tally -->
-**Remaining:** AGENT 3 · LOCAL 3 · CLOUD 0 · AUTO 0 · HUMAN 0 · ADB 0 · **3 open**
+**Remaining:** AGENT 5 · LOCAL 5 · CLOUD 0 · AUTO 0 · HUMAN 0 · ADB 0 · **5 open**
 <!-- /remaining-tally -->
 
 ### Product (do not drift)
@@ -71,8 +71,10 @@ Standing queue for This Computer. Rows: `🔲 [AGENT][LOCAL] … — scope: path
 
 <!-- local-agent-lane:begin -->
 - 🔲 [AGENT][LOCAL] Bump the Gradle wrapper 9.9.1 → 9.9.2 and commit the regenerated wrapper jar and distributionSha256Sum (4 High security fixes: SFTP host keys, snapshot dependency verification, TestKit temp dir, daemon registry) — scope: examples/android/gradle/wrapper/ (news P2, 2026-11-20) https://docs.gradle.org/9.9.2/release-notes.html
+- 🔲 [AGENT][LOCAL] Bump the Gradle wrapper 9.9.1 → 9.9.4 and commit the regenerated wrapper jar and distributionSha256Sum (Critical Kotlin DSL plugin-accessor code injection, High includeModule regex filter; supersedes the open 9.9.2/8.14.8 wrapper row) — scope: examples/android (news P1, 2026-12-11) https://docs.gradle.org/9.9.4/release-notes.html
 - 🔲 [AGENT][LOCAL] Raise MCP optional_min_pins and the MCP_RECIPES table to mcp-server-git/mcp-server-fetch 2026.11.27, server-filesystem 2.4.1 (server-memory 2.2.2 if listed) and the Inspector floor to >=2.17.0 / >=1.0.7 — scope: .cursor/mcp-allowlist.json,docs/MCP_RECIPES.md,scripts/lib/mcp_allowlist.py,tests/test_mcp_recipes.py (news P2, 2026-11-27) https://github.com/modelcontextprotocol/servers/releases/tag/v2.6.0
 - 🔲 [AGENT][LOCAL] Raise MCP optional_min_pins and the MCP_RECIPES table to mcp-server-git/mcp-server-fetch 2026.12.5, server-filesystem 2.4.2, server-everything 2.4.1 (server-memory 2.2.3 if listed) and the Inspector floor to >=2.18.0 / >=1.0.8 (replaces the 2026-11-27 pin row) — scope: .cursor/mcp-allowlist.json,docs/MCP_RECIPES.md,scripts/lib/mcp_allowlist.py,tests/test_mcp_recipes.py (news P2, 2026-12-05) https://github.com/modelcontextprotocol/servers/releases/tag/v2.7.0
+- 🔲 [AGENT][LOCAL] Raise MCP optional_min_pins, .cursor/mcp-allowlist.json and MCP_RECIPES to mcp-server-fetch/mcp-server-git 2026.12.11 and server-filesystem 2.4.3, note Inspector 2.19.0+ and v1 EOL 2027-01-01 — scope: .cursor/mcp-allowlist.json,docs/MCP_RECIPES.md,scripts/ (news P2, 2026-12-11) https://github.com/modelcontextprotocol/servers/releases/tag/v2.8.0
 <!-- local-agent-lane:end -->
 
 ### Cloud agent (Cursor Cloud)
